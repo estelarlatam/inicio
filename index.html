@@ -798,6 +798,7 @@
             }
         }
     </style>
+<base target="_blank">
 </head>
 <body>
     <div class="app-container">
@@ -814,7 +815,7 @@
                 <a href="buscar.html" class="icon-btn">
                     <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
                 </a>
-                <a href="notificaciones.html" class="icon-btn">
+                <a href="https://estelarlatam.github.io/noticias/" class="icon-btn">
                     <svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
                 </a>
                 <a href="mensajes.html" class="icon-btn" style="position: relative;">
@@ -830,7 +831,7 @@
                 <div class="action-icon purple">✓</div>
                 <span class="action-label">Misiones</span>
             </a>
-            <a href="eventos.html" class="action-item">
+            <a href="https://estelarlatam.github.io/eventos/" class="action-item">
                 <div class="action-icon pink">⚡</div>
                 <span class="action-label">Eventos</span>
             </a>
@@ -873,10 +874,9 @@
         <!-- Content Sections -->
         <div id="mainContent" style="display: none;">
             
-            <!-- SEGUIDOS -->
+            <!-- SEGUIDOS - 3 Banners -->
             <div id="seguidos" class="content-section active">
-                <!-- Banner con 3 noticias independientes -->
-                <div class="banner-carousel" id="banner1">
+                <div class="banner-carousel" id="banner-seguidos">
                     <div class="banner-slides">
                         <a href="noticia-1.html" class="banner-slide">
                             <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800" alt="Game">
@@ -901,20 +901,18 @@
                         </a>
                     </div>
                     <div class="banner-dots">
-                        <button class="dot active" onclick="goToSlide(0)"></button>
-                        <button class="dot" onclick="goToSlide(1)"></button>
-                        <button class="dot" onclick="goToSlide(2)"></button>
+                        <button class="dot active" onclick="goToSlide('seguidos', 0)"></button>
+                        <button class="dot" onclick="goToSlide('seguidos', 1)"></button>
+                        <button class="dot" onclick="goToSlide('seguidos', 2)"></button>
                     </div>
                 </div>
 
-                <!-- Emisiones -->
                 <div class="section-header">
                     <h2 class="section-title">Emisiones</h2>
                     <a href="emisiones.html" class="section-arrow">›</a>
                 </div>
                 <div class="live-grid" id="emisionesGrid"></div>
 
-                <!-- Actividades -->
                 <div class="section-header">
                     <h2 class="section-title">Actividades</h2>
                     <a href="actividades.html" class="section-arrow">›</a>
@@ -922,18 +920,36 @@
                 <div class="activity-list" id="actividadesList"></div>
             </div>
 
-            <!-- SUGERENCIAS -->
+            <!-- SUGERENCIAS - 3 Banners -->
             <div id="sugerencias" class="content-section">
-                <!-- Banner -->
-                <div class="banner-carousel" id="banner2">
+                <div class="banner-carousel" id="banner-sugerencias">
                     <div class="banner-slides">
-                        <a href="evento-especial.html" class="banner-slide">
-                            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800" alt="Event">
+                        <a href="sugerencia-1.html" class="banner-slide">
+                            <img src="https://images.unsplash.com/photo-1511882150382-421056c89033?w=800" alt="Sugerencia 1">
                             <div class="banner-content">
-                                <div class="banner-title">7.5th Anniversary</div>
-                                <div class="banner-subtitle">Evento especial • Recompensas exclusivas</div>
+                                <div class="banner-title">Evento de Temporada</div>
+                                <div class="banner-subtitle">Nuevas skins disponibles • Tiempo limitado</div>
                             </div>
                         </a>
+                        <a href="sugerencia-2.html" class="banner-slide">
+                            <img src="https://images.unsplash.com/photo-1493711662062-fa541f7f3d24?w=800" alt="Sugerencia 2">
+                            <div class="banner-content">
+                                <div class="banner-title">Colaboración Especial</div>
+                                <div class="banner-subtitle">Personajes exclusivos de anime</div>
+                            </div>
+                        </a>
+                        <a href="sugerencia-3.html" class="banner-slide">
+                            <img src="https://images.unsplash.com/photo-1560419015-7c427e8ae5ba?w=800" alt="Sugerencia 3">
+                            <div class="banner-content">
+                                <div class="banner-title">Festival de Verano</div>
+                                <div class="banner-subtitle">Minijuegos y recompensas diarias</div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="banner-dots">
+                        <button class="dot active" onclick="goToSlide('sugerencias', 0)"></button>
+                        <button class="dot" onclick="goToSlide('sugerencias', 1)"></button>
+                        <button class="dot" onclick="goToSlide('sugerencias', 2)"></button>
                     </div>
                 </div>
 
@@ -950,26 +966,75 @@
                 <div class="live-grid" id="charlandoGrid"></div>
             </div>
 
-            <!-- POPULAR -->
+            <!-- POPULAR - 3 Banners -->
             <div id="popular" class="content-section">
+                <div class="banner-carousel" id="banner-popular">
+                    <div class="banner-slides">
+                        <a href="popular-1.html" class="banner-slide">
+                            <img src="https://images.unsplash.com/photo-1542751110-97427bbecf20?w=800" alt="Popular 1">
+                            <div class="banner-content">
+                                <div class="banner-title">Top Streamers del Mes</div>
+                                <div class="banner-subtitle">Los más vistos • Ranking actualizado</div>
+                            </div>
+                        </a>
+                        <a href="popular-2.html" class="banner-slide">
+                            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=800" alt="Popular 2">
+                            <div class="banner-content">
+                                <div class="banner-title">Clips Virales</div>
+                                <div class="banner-subtitle">Momentos más divertidos de la semana</div>
+                            </div>
+                        </a>
+                        <a href="popular-3.html" class="banner-slide">
+                            <img src="https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?w=800" alt="Popular 3">
+                            <div class="banner-content">
+                                <div class="banner-title">Tendencias Gaming</div>
+                                <div class="banner-subtitle">Los juegos más populares ahora</div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="banner-dots">
+                        <button class="dot active" onclick="goToSlide('popular', 0)"></button>
+                        <button class="dot" onclick="goToSlide('popular', 1)"></button>
+                        <button class="dot" onclick="goToSlide('popular', 2)"></button>
+                    </div>
+                </div>
+
                 <div class="section-header">
                     <h2 class="section-title">🔥 En tendencia</h2>
                 </div>
                 <div class="featured-grid" id="trendingGrid"></div>
             </div>
 
-            <!-- STREAMING -->
+            <!-- STREAMING - 3 Banners -->
             <div id="streaming" class="content-section">
-                <!-- Banner -->
-                <div class="banner-carousel" id="banner3">
+                <div class="banner-carousel" id="banner-streaming">
                     <div class="banner-slides">
-                        <a href="guia-obs.html" class="banner-slide">
-                            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=800" alt="Guide">
+                        <a href="streaming-1.html" class="banner-slide">
+                            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=800" alt="Streaming 1">
                             <div class="banner-content">
                                 <div class="banner-title">Game Streaming Guide</div>
                                 <div class="banner-subtitle">Aprende a transmitir con OBS</div>
                             </div>
                         </a>
+                        <a href="streaming-2.html" class="banner-slide">
+                            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800" alt="Streaming 2">
+                            <div class="banner-content">
+                                <div class="banner-title">Mejores Configuraciones</div>
+                                <div class="banner-subtitle">Optimiza tu stream para 4K</div>
+                            </div>
+                        </a>
+                        <a href="streaming-3.html" class="banner-slide">
+                            <img src="https://images.unsplash.com/photo-1593305841991-05c29736cec7?w=800" alt="Streaming 3">
+                            <div class="banner-content">
+                                <div class="banner-title">Torneo de Streamers</div>
+                                <div class="banner-subtitle">Compite y gana premios en efectivo</div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="banner-dots">
+                        <button class="dot active" onclick="goToSlide('streaming', 0)"></button>
+                        <button class="dot" onclick="goToSlide('streaming', 1)"></button>
+                        <button class="dot" onclick="goToSlide('streaming', 2)"></button>
                     </div>
                 </div>
 
@@ -980,8 +1045,39 @@
                 <div class="live-grid" id="gamingGrid"></div>
             </div>
 
-            <!-- MUNDOS -->
+            <!-- MUNDOS - 3 Banners -->
             <div id="mundos" class="content-section">
+                <div class="banner-carousel" id="banner-mundos">
+                    <div class="banner-slides">
+                        <a href="mundo-banner-1.html" class="banner-slide">
+                            <img src="https://images.unsplash.com/photo-1614294148960-9aa7406328f7?w=800" alt="Mundo 1">
+                            <div class="banner-content">
+                                <div class="banner-title">Mundo Creativo</div>
+                                <div class="banner-subtitle">Construye y comparte tus diseños</div>
+                            </div>
+                        </a>
+                        <a href="mundo-banner-2.html" class="banner-slide">
+                            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=800" alt="Mundo 2">
+                            <div class="banner-content">
+                                <div class="banner-title">Aventura Épica</div>
+                                <div class="banner-subtitle">Nueva historia • 10 capítulos</div>
+                            </div>
+                        </a>
+                        <a href="mundo-banner-3.html" class="banner-slide">
+                            <img src="https://images.unsplash.com/photo-1560419015-7c427e8ae5ba?w=800" alt="Mundo 3">
+                            <div class="banner-content">
+                                <div class="banner-title">Mundo Social</div>
+                                <div class="banner-subtitle">Conoce nuevos amigos • Chat global</div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="banner-dots">
+                        <button class="dot active" onclick="goToSlide('mundos', 0)"></button>
+                        <button class="dot" onclick="goToSlide('mundos', 1)"></button>
+                        <button class="dot" onclick="goToSlide('mundos', 2)"></button>
+                    </div>
+                </div>
+
                 <a href="mundo-kanagawa.html" class="world-card">
                     <img src="https://images.unsplash.com/photo-1614294148960-9aa7406328f7?w=800" class="world-banner" alt="World">
                     <div class="world-content">
@@ -1034,9 +1130,16 @@
                 <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
                 <span class="nav-label">Inicio</span>
             </a>
-            <a href="eventos.html" class="nav-item">
-                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                <span class="nav-label">Eventos</span>
+            <a href="https://estelarlatam.github.io/post/" class="nav-item">
+                <!-- Icono de Post/Documento -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                    <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+                <span class="nav-label">Post</span>
             </a>
             <div class="nav-center">
                 <a href="crear.html" class="nav-center-btn">+</a>
@@ -1075,9 +1178,8 @@
             { name: "DarkSoul", avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=6" }
         ];
 
-        // Variables del carrusel
-        let currentSlide = 0;
-        let slideInterval;
+        // Estado de los carruseles
+        const carousels = {};
 
         // Funciones de renderizado
         function createLiveCard(stream) {
@@ -1128,103 +1230,92 @@
             `;
         }
 
-        // Carrusel funcionalidad
-        function initCarousel() {
-            const slides = document.querySelector('#banner1 .banner-slides');
-            const dots = document.querySelectorAll('#banner1 .dot');
-            const totalSlides = 3;
-
-            function updateSlide() {
-                slides.style.transform = `translateX(-${currentSlide * 100}%)`;
-                dots.forEach((dot, index) => {
-                    dot.classList.toggle('active', index === currentSlide);
+        // Inicializar carruseles
+        function initCarousels() {
+            const sections = ['seguidos', 'sugerencias', 'popular', 'streaming', 'mundos'];
+            
+            sections.forEach(section => {
+                carousels[section] = {
+                    current: 0,
+                    interval: null
+                };
+                
+                const slides = document.querySelector(`#banner-${section} .banner-slides`);
+                const dots = document.querySelectorAll(`#banner-${section} .dot`);
+                
+                if (!slides) return;
+                
+                function updateSlide() {
+                    slides.style.transform = `translateX(-${carousels[section].current * 100}%)`;
+                    dots.forEach((dot, index) => {
+                        dot.classList.toggle('active', index === carousels[section].current);
+                    });
+                }
+                
+                function nextSlide() {
+                    carousels[section].current = (carousels[section].current + 1) % 3;
+                    updateSlide();
+                }
+                
+                // Auto-rotación cada 5 segundos
+                carousels[section].interval = setInterval(nextSlide, 5000);
+                
+                // Touch support
+                let touchStartX = 0;
+                slides.addEventListener('touchstart', (e) => {
+                    touchStartX = e.changedTouches[0].screenX;
                 });
-            }
-
-            function nextSlide() {
-                currentSlide = (currentSlide + 1) % totalSlides;
-                updateSlide();
-            }
-
-            // Auto-rotación cada 5 segundos
-            slideInterval = setInterval(nextSlide, 5000);
-
-            // Touch/Swipe support
-            let touchStartX = 0;
-            let touchEndX = 0;
-
-            slides.addEventListener('touchstart', (e) => {
-                touchStartX = e.changedTouches[0].screenX;
+                
+                slides.addEventListener('touchend', (e) => {
+                    const touchEndX = e.changedTouches[0].screenX;
+                    if (touchEndX < touchStartX - 50) {
+                        carousels[section].current = (carousels[section].current + 1) % 3;
+                        updateSlide();
+                    } else if (touchEndX > touchStartX + 50) {
+                        carousels[section].current = (carousels[section].current - 1 + 3) % 3;
+                        updateSlide();
+                    }
+                });
             });
-
-            slides.addEventListener('touchend', (e) => {
-                touchEndX = e.changedTouches[0].screenX;
-                handleSwipe();
-            });
-
-            function handleSwipe() {
-                if (touchEndX < touchStartX - 50) {
-                    currentSlide = (currentSlide + 1) % totalSlides;
-                    updateSlide();
-                }
-                if (touchEndX > touchStartX + 50) {
-                    currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
-                    updateSlide();
-                }
-            }
         }
 
-        function goToSlide(index) {
-            currentSlide = index;
-            const slides = document.querySelector('#banner1 .banner-slides');
-            const dots = document.querySelectorAll('#banner1 .dot');
+        function goToSlide(section, index) {
+            if (!carousels[section]) return;
             
-            slides.style.transform = `translateX(-${currentSlide * 100}%)`;
+            carousels[section].current = index;
+            const slides = document.querySelector(`#banner-${section} .banner-slides`);
+            const dots = document.querySelectorAll(`#banner-${section} .dot`);
+            
+            slides.style.transform = `translateX(-${index * 100}%)`;
             dots.forEach((dot, i) => {
-                dot.classList.toggle('active', i === currentSlide);
+                dot.classList.toggle('active', i === index);
             });
             
             // Reset interval
-            clearInterval(slideInterval);
-            slideInterval = setInterval(() => {
-                currentSlide = (currentSlide + 1) % 3;
-                slides.style.transform = `translateX(-${currentSlide * 100}%)`;
+            clearInterval(carousels[section].interval);
+            carousels[section].interval = setInterval(() => {
+                carousels[section].current = (carousels[section].current + 1) % 3;
+                slides.style.transform = `translateX(-${carousels[section].current * 100}%)`;
                 dots.forEach((dot, i) => {
-                    dot.classList.toggle('active', i === currentSlide);
+                    dot.classList.toggle('active', i === carousels[section].current);
                 });
             }, 5000);
         }
 
         // Inicializar contenido
         function initContent() {
-            // Emisiones
             document.getElementById('emisionesGrid').innerHTML = liveStreams.slice(0, 3).map(createLiveCard).join('');
-            
-            // Actividades
             document.getElementById('actividadesList').innerHTML = streamers.map(createActivityItem).join('');
-            
-            // Sugerencias
             document.getElementById('popularGrid').innerHTML = liveStreams.slice(0, 4).map(createLiveCard).join('');
             document.getElementById('charlandoGrid').innerHTML = liveStreams.slice(2, 6).map(createLiveCard).join('');
-            
-            // Popular
             document.getElementById('trendingGrid').innerHTML = liveStreams.map(s => createLiveCard(s)).join('');
-            
-            // Streaming
             document.getElementById('gamingGrid').innerHTML = liveStreams.slice(0, 4).map(createLiveCard).join('');
-            
-            // Mundos
             document.getElementById('mundosGrid').innerHTML = liveStreams.slice(0, 3).map(createLiveCard).join('');
-            
-            // Novatos
             document.getElementById('carasNuevasGrid').innerHTML = newFaces.map(createFaceCard).join('');
             document.getElementById('novatosDestacadosGrid').innerHTML = liveStreams.slice(0, 4).map(createLiveCard).join('');
-            
-            // Novedades
             document.getElementById('novedadesGrid').innerHTML = liveStreams.map(createLiveCard).join('');
         }
 
-        // Cambiar tabs
         function switchTab(tabName, element) {
             document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
             element.classList.add('active');
@@ -1235,13 +1326,12 @@
             document.getElementById(tabName).classList.add('active');
         }
 
-        // Cargar
         document.addEventListener('DOMContentLoaded', () => {
             setTimeout(() => {
                 document.getElementById('loadingState').style.display = 'none';
                 document.getElementById('mainContent').style.display = 'block';
                 initContent();
-                initCarousel();
+                initCarousels();
             }, 1000);
         });
     </script>

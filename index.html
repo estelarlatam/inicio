@@ -94,6 +94,8 @@
             border-radius: 50%;
             position: relative;
             transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
         }
 
         .icon-btn:hover {
@@ -147,6 +149,8 @@
             min-width: 64px;
             cursor: pointer;
             transition: transform 0.2s;
+            text-decoration: none;
+            color: inherit;
         }
 
         .action-item:active {
@@ -162,6 +166,8 @@
             justify-content: center;
             font-size: 24px;
             position: relative;
+            color: white;
+            font-weight: 700;
         }
 
         .action-icon.purple { background: linear-gradient(135deg, #a29bfe, #6c5ce7); }
@@ -250,7 +256,7 @@
         .content-section {
             display: none;
             animation: fadeIn 0.4s ease;
-            padding-bottom: 80px;
+            padding-bottom: 100px;
         }
 
         .content-section.active {
@@ -272,18 +278,15 @@
             aspect-ratio: 16/9;
         }
 
-        .banner-slide {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
+        .banner-slides {
+            display: flex;
+            transition: transform 0.5s ease;
             height: 100%;
-            opacity: 0;
-            transition: opacity 0.5s ease;
         }
 
-        .banner-slide.active {
-            opacity: 1;
+        .banner-slide {
+            min-width: 100%;
+            position: relative;
         }
 
         .banner-slide img {
@@ -322,18 +325,19 @@
         }
 
         .dot {
-            width: 6px;
-            height: 6px;
+            width: 8px;
+            height: 8px;
             border-radius: 50%;
             background: rgba(255,255,255,0.5);
             cursor: pointer;
             transition: all 0.3s;
+            border: none;
         }
 
         .dot.active {
             background: white;
-            width: 18px;
-            border-radius: 3px;
+            width: 20px;
+            border-radius: 4px;
         }
 
         /* Section Headers */
@@ -356,6 +360,7 @@
         .section-arrow {
             color: #b2bec3;
             font-size: 20px;
+            cursor: pointer;
         }
 
         /* Live Grid */
@@ -379,6 +384,9 @@
             box-shadow: 0 4px 15px rgba(0,0,0,0.08);
             cursor: pointer;
             transition: transform 0.3s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
         }
 
         .live-card:active {
@@ -481,6 +489,8 @@
             border-bottom: 1px solid #f0f0f0;
             cursor: pointer;
             transition: background 0.2s;
+            text-decoration: none;
+            color: inherit;
         }
 
         .activity-item:last-child {
@@ -549,6 +559,8 @@
             align-items: center;
             justify-content: center;
             transition: all 0.2s;
+            text-decoration: none;
+            color: inherit;
         }
 
         .action-btn:hover {
@@ -562,12 +574,16 @@
             border-radius: 16px;
             overflow: hidden;
             box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            text-decoration: none;
+            color: inherit;
+            display: block;
         }
 
         .world-banner {
             width: 100%;
             aspect-ratio: 21/9;
             object-fit: cover;
+            display: block;
         }
 
         .world-content {
@@ -642,6 +658,8 @@
         .face-card {
             min-width: 140px;
             text-align: center;
+            text-decoration: none;
+            color: inherit;
         }
 
         .face-avatar {
@@ -650,6 +668,7 @@
             border-radius: 16px;
             object-fit: cover;
             margin-bottom: 8px;
+            display: block;
         }
 
         .face-name {
@@ -700,6 +719,8 @@
             transition: all 0.3s;
             border: none;
             background: transparent;
+            text-decoration: none;
+            color: #636e72;
         }
 
         .nav-item.active {
@@ -712,10 +733,6 @@
             stroke: currentColor;
             fill: none;
             stroke-width: 2;
-        }
-
-        .nav-item.active svg {
-            stroke: #667eea;
         }
 
         .nav-label {
@@ -742,6 +759,7 @@
             box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
             cursor: pointer;
             transition: transform 0.2s;
+            text-decoration: none;
         }
 
         .nav-center-btn:active {
@@ -793,44 +811,44 @@
                 </div>
             </div>
             <div class="header-right">
-                <button class="icon-btn">
+                <a href="buscar.html" class="icon-btn">
                     <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-                </button>
-                <button class="icon-btn">
+                </a>
+                <a href="notificaciones.html" class="icon-btn">
                     <svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-                </button>
-                <button class="icon-btn" style="position: relative;">
+                </a>
+                <a href="mensajes.html" class="icon-btn" style="position: relative;">
                     <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                     <span class="badge">28</span>
-                </button>
+                </a>
             </div>
         </header>
 
         <!-- Quick Actions -->
         <div class="quick-actions">
-            <div class="action-item">
+            <a href="misiones.html" class="action-item">
                 <div class="action-icon purple">✓</div>
                 <span class="action-label">Misiones</span>
-            </div>
-            <div class="action-item">
+            </a>
+            <a href="eventos.html" class="action-item">
                 <div class="action-icon pink">⚡</div>
                 <span class="action-label">Eventos</span>
-            </div>
-            <div class="action-item">
+            </a>
+            <a href="monedas.html" class="action-item">
                 <div class="action-icon yellow">C</div>
                 <span class="action-label">Monedas</span>
-            </div>
-            <div class="action-item">
+            </a>
+            <a href="perfil-galfa.html" class="action-item">
                 <div class="action-icon">
                     <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="Avatar">
                     <span class="live-indicator">LIVE</span>
                 </div>
                 <span class="action-label">Galfa Jam...</span>
-            </div>
-            <div class="action-item">
+            </a>
+            <a href="ver-todo.html" class="action-item">
                 <div class="action-icon blue">→</div>
                 <span class="action-label">Ver todo</span>
-            </div>
+            </a>
         </div>
 
         <!-- Tabs -->
@@ -857,67 +875,77 @@
             
             <!-- SEGUIDOS -->
             <div id="seguidos" class="content-section active">
-                <!-- Banner -->
+                <!-- Banner con 3 noticias independientes -->
                 <div class="banner-carousel" id="banner1">
-                    <div class="banner-slide active">
-                        <img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=800" alt="Game">
-                        <div class="banner-content">
-                            <div class="banner-title">anti toxic area 🐱</div>
-                            <div class="banner-subtitle">Galfa Janet • 44 espectadores</div>
-                        </div>
+                    <div class="banner-slides">
+                        <a href="noticia-1.html" class="banner-slide">
+                            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800" alt="Game">
+                            <div class="banner-content">
+                                <div class="banner-title">7.5th Anniversary</div>
+                                <div class="banner-subtitle">Evento especial • Recompensas exclusivas</div>
+                            </div>
+                        </a>
+                        <a href="noticia-2.html" class="banner-slide">
+                            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=800" alt="Update">
+                            <div class="banner-content">
+                                <div class="banner-title">Nueva Actualización</div>
+                                <div class="banner-subtitle">Nuevos personajes y mundos disponibles</div>
+                            </div>
+                        </a>
+                        <a href="noticia-3.html" class="banner-slide">
+                            <img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=800" alt="Tournament">
+                            <div class="banner-content">
+                                <div class="banner-title">Torneo Mundial</div>
+                                <div class="banner-subtitle">Compite por premios exclusivos</div>
+                            </div>
+                        </a>
                     </div>
                     <div class="banner-dots">
-                        <span class="dot active"></span>
-                        <span class="dot"></span>
+                        <button class="dot active" onclick="goToSlide(0)"></button>
+                        <button class="dot" onclick="goToSlide(1)"></button>
+                        <button class="dot" onclick="goToSlide(2)"></button>
                     </div>
                 </div>
 
                 <!-- Emisiones -->
                 <div class="section-header">
                     <h2 class="section-title">Emisiones</h2>
-                    <span class="section-arrow">›</span>
+                    <a href="emisiones.html" class="section-arrow">›</a>
                 </div>
-                <div class="live-grid" id="emisionesGrid">
-                    <!-- Dynamic content -->
-                </div>
+                <div class="live-grid" id="emisionesGrid"></div>
 
                 <!-- Actividades -->
                 <div class="section-header">
                     <h2 class="section-title">Actividades</h2>
-                    <span class="section-arrow">›</span>
+                    <a href="actividades.html" class="section-arrow">›</a>
                 </div>
-                <div class="activity-list" id="actividadesList">
-                    <!-- Dynamic content -->
-                </div>
+                <div class="activity-list" id="actividadesList"></div>
             </div>
 
             <!-- SUGERENCIAS -->
             <div id="sugerencias" class="content-section">
                 <!-- Banner -->
                 <div class="banner-carousel" id="banner2">
-                    <div class="banner-slide active">
-                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800" alt="Event">
-                        <div class="banner-content">
-                            <div class="banner-title">7.5th Anniversary</div>
-                            <div class="banner-subtitle">Evento especial • Recompensas exclusivas</div>
-                        </div>
-                    </div>
-                    <div class="banner-dots">
-                        <span class="dot active"></span>
-                        <span class="dot"></span>
-                        <span class="dot"></span>
+                    <div class="banner-slides">
+                        <a href="evento-especial.html" class="banner-slide">
+                            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800" alt="Event">
+                            <div class="banner-content">
+                                <div class="banner-title">7.5th Anniversary</div>
+                                <div class="banner-subtitle">Evento especial • Recompensas exclusivas</div>
+                            </div>
+                        </a>
                     </div>
                 </div>
 
                 <div class="section-header">
                     <h2 class="section-title">🎉 Popular ahora EN VIVO</h2>
-                    <span class="section-arrow">›</span>
+                    <a href="popular-vivo.html" class="section-arrow">›</a>
                 </div>
                 <div class="live-grid" id="popularGrid"></div>
 
                 <div class="section-header">
                     <h2 class="section-title">💬 Solo Charlando</h2>
-                    <span class="section-arrow">›</span>
+                    <a href="charlando.html" class="section-arrow">›</a>
                 </div>
                 <div class="live-grid" id="charlandoGrid"></div>
             </div>
@@ -934,29 +962,27 @@
             <div id="streaming" class="content-section">
                 <!-- Banner -->
                 <div class="banner-carousel" id="banner3">
-                    <div class="banner-slide active">
-                        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=800" alt="Guide">
-                        <div class="banner-content">
-                            <div class="banner-title">Game Streaming Guide</div>
-                            <div class="banner-subtitle">Aprende a transmitir con OBS</div>
-                        </div>
-                    </div>
-                    <div class="banner-dots">
-                        <span class="dot active"></span>
-                        <span class="dot"></span>
+                    <div class="banner-slides">
+                        <a href="guia-obs.html" class="banner-slide">
+                            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=800" alt="Guide">
+                            <div class="banner-content">
+                                <div class="banner-title">Game Streaming Guide</div>
+                                <div class="banner-subtitle">Aprende a transmitir con OBS</div>
+                            </div>
+                        </a>
                     </div>
                 </div>
 
                 <div class="section-header">
                     <h2 class="section-title">🎮 Directos de videojuegos</h2>
-                    <span class="section-arrow">›</span>
+                    <a href="gaming.html" class="section-arrow">›</a>
                 </div>
                 <div class="live-grid" id="gamingGrid"></div>
             </div>
 
             <!-- MUNDOS -->
             <div id="mundos" class="content-section">
-                <div class="world-card">
+                <a href="mundo-kanagawa.html" class="world-card">
                     <img src="https://images.unsplash.com/photo-1614294148960-9aa7406328f7?w=800" class="world-banner" alt="World">
                     <div class="world-content">
                         <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=World1" class="world-icon" alt="Icon">
@@ -969,11 +995,11 @@
                             <button class="play-btn">Jugar</button>
                         </div>
                     </div>
-                </div>
+                </a>
 
                 <div class="section-header">
                     <h2 class="section-title">🌍 Mundos populares</h2>
-                    <span class="section-arrow">›</span>
+                    <a href="mundos-populares.html" class="section-arrow">›</a>
                 </div>
                 <div class="live-grid" id="mundosGrid"></div>
             </div>
@@ -982,13 +1008,13 @@
             <div id="novatos" class="content-section">
                 <div class="section-header">
                     <h2 class="section-title">✨ Caras nuevas</h2>
-                    <span class="section-arrow">›</span>
+                    <a href="caras-nuevas.html" class="section-arrow">›</a>
                 </div>
                 <div class="new-faces-grid" id="carasNuevasGrid"></div>
 
                 <div class="section-header">
                     <h2 class="section-title">🌟 Novatos destacados</h2>
-                    <span class="section-arrow">›</span>
+                    <a href="novatos-destacados.html" class="section-arrow">›</a>
                 </div>
                 <div class="featured-grid" id="novatosDestacadosGrid"></div>
             </div>
@@ -1004,25 +1030,25 @@
 
         <!-- Bottom Navigation -->
         <nav class="bottom-nav">
-            <button class="nav-item active">
+            <a href="index.html" class="nav-item active">
                 <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
                 <span class="nav-label">Inicio</span>
-            </button>
-            <button class="nav-item">
+            </a>
+            <a href="eventos.html" class="nav-item">
                 <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                 <span class="nav-label">Eventos</span>
-            </button>
+            </a>
             <div class="nav-center">
-                <button class="nav-center-btn">+</button>
+                <a href="crear.html" class="nav-center-btn">+</a>
             </div>
-            <button class="nav-item">
+            <a href="tienda.html" class="nav-item">
                 <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
                 <span class="nav-label">Tienda</span>
-            </button>
-            <button class="nav-item">
+            </a>
+            <a href="perfil.html" class="nav-item">
                 <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                 <span class="nav-label">Perfil</span>
-            </button>
+            </a>
         </nav>
     </div>
 
@@ -1049,10 +1075,14 @@
             { name: "DarkSoul", avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=6" }
         ];
 
+        // Variables del carrusel
+        let currentSlide = 0;
+        let slideInterval;
+
         // Funciones de renderizado
         function createLiveCard(stream) {
             return `
-                <div class="live-card">
+                <a href="stream-${stream.author}.html" class="live-card">
                     <div class="live-thumbnail">
                         <img src="${stream.image}" alt="${stream.title}">
                         <div class="live-badge">● LIVE</div>
@@ -1066,13 +1096,13 @@
                             ${stream.author}
                         </div>
                     </div>
-                </div>
+                </a>
             `;
         }
 
         function createActivityItem(streamer) {
             return `
-                <div class="activity-item">
+                <a href="perfil-${streamer.name}.html" class="activity-item">
                     <div class="activity-avatar">
                         <img src="${streamer.avatar}" alt="${streamer.name}">
                         ${streamer.status === 'online' ? '<div class="online-status"></div>' : ''}
@@ -1082,20 +1112,87 @@
                         <div class="activity-status">${streamer.status === 'online' ? 'En línea' : 'Desconectado'}</div>
                     </div>
                     <div class="activity-actions">
-                        <button class="action-btn">💬</button>
-                        <button class="action-btn">👏</button>
+                        <a href="chat-${streamer.name}.html" class="action-btn">💬</a>
+                        <a href="apoyar-${streamer.name}.html" class="action-btn">👏</a>
                     </div>
-                </div>
+                </a>
             `;
         }
 
         function createFaceCard(face) {
             return `
-                <div class="face-card">
+                <a href="perfil-${face.name}.html" class="face-card">
                     <img src="${face.avatar}" class="face-avatar" alt="${face.name}">
                     <div class="face-name">${face.name}</div>
-                </div>
+                </a>
             `;
+        }
+
+        // Carrusel funcionalidad
+        function initCarousel() {
+            const slides = document.querySelector('#banner1 .banner-slides');
+            const dots = document.querySelectorAll('#banner1 .dot');
+            const totalSlides = 3;
+
+            function updateSlide() {
+                slides.style.transform = `translateX(-${currentSlide * 100}%)`;
+                dots.forEach((dot, index) => {
+                    dot.classList.toggle('active', index === currentSlide);
+                });
+            }
+
+            function nextSlide() {
+                currentSlide = (currentSlide + 1) % totalSlides;
+                updateSlide();
+            }
+
+            // Auto-rotación cada 5 segundos
+            slideInterval = setInterval(nextSlide, 5000);
+
+            // Touch/Swipe support
+            let touchStartX = 0;
+            let touchEndX = 0;
+
+            slides.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            });
+
+            slides.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                handleSwipe();
+            });
+
+            function handleSwipe() {
+                if (touchEndX < touchStartX - 50) {
+                    currentSlide = (currentSlide + 1) % totalSlides;
+                    updateSlide();
+                }
+                if (touchEndX > touchStartX + 50) {
+                    currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+                    updateSlide();
+                }
+            }
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            const slides = document.querySelector('#banner1 .banner-slides');
+            const dots = document.querySelectorAll('#banner1 .dot');
+            
+            slides.style.transform = `translateX(-${currentSlide * 100}%)`;
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentSlide);
+            });
+            
+            // Reset interval
+            clearInterval(slideInterval);
+            slideInterval = setInterval(() => {
+                currentSlide = (currentSlide + 1) % 3;
+                slides.style.transform = `translateX(-${currentSlide * 100}%)`;
+                dots.forEach((dot, i) => {
+                    dot.classList.toggle('active', i === currentSlide);
+                });
+            }, 5000);
         }
 
         // Inicializar contenido
@@ -1138,30 +1235,13 @@
             document.getElementById(tabName).classList.add('active');
         }
 
-        // Carrusel automático
-        function initCarousels() {
-            document.querySelectorAll('.banner-carousel').forEach(carousel => {
-                const slides = carousel.querySelectorAll('.banner-slide');
-                const dots = carousel.querySelectorAll('.dot');
-                let current = 0;
-                
-                setInterval(() => {
-                    slides[current].classList.remove('active');
-                    dots[current].classList.remove('active');
-                    current = (current + 1) % slides.length;
-                    slides[current].classList.add('active');
-                    dots[current].classList.add('active');
-                }, 5000);
-            });
-        }
-
         // Cargar
         document.addEventListener('DOMContentLoaded', () => {
             setTimeout(() => {
                 document.getElementById('loadingState').style.display = 'none';
                 document.getElementById('mainContent').style.display = 'block';
                 initContent();
-                initCarousels();
+                initCarousel();
             }, 1000);
         });
     </script>

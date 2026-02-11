@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Estelar Latam</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: #f8f9fa;
+            min-height: 100vh;
+            color: #333;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .app-container {
+            max-width: 480px;
+            margin: 0 auto;
+            background: #f8f9fa;
+            min-height: 100vh;
+            position: relative;
+            box-shadow: 0 0 40px rgba(0,0,0,0.1);
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-stats {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f0f0f0;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .coin-icon {
+            width: 16px;
+            height: 16px;
+            background: linear-gradient(135deg, #feca57, #ff9f43);
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .icon-btn:hover {
+            background: #f0f0f0;
+        }
+
+        .icon-btn svg {
+            width: 24px;
+            height: 24px;
+            stroke: #333;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: #ff4757;
+            color: white;
+            font-size: 10px;
+            font-weight: 800;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid white;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            background: white;
+            padding: 16px;
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .quick-actions::-webkit-scrollbar {
+            display: none;
+        }
+
+        .action-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            min-width: 64px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .action-item:active {
+            transform: scale(0.95);
+        }
+
+        .action-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            position: relative;
+        }
+
+        .action-icon.purple { background: linear-gradient(135deg, #a29bfe, #6c5ce7); }
+        .action-icon.pink { background: linear-gradient(135deg, #fd79a8, #e84393); }
+        .action-icon.yellow { background: linear-gradient(135deg, #feca57, #f39c12); }
+        .action-icon.blue { background: linear-gradient(135deg, #74b9ff, #0984e3); }
+
+        .action-icon img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .live-indicator {
+            position: absolute;
+            bottom: -2px;
+            right: -2px;
+            background: #ff4757;
+            color: white;
+            font-size: 8px;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 10px;
+            border: 2px solid white;
+        }
+
+        .action-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #636e72;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        /* Tabs */
+        .tabs-container {
+            background: white;
+            border-bottom: 1px solid #e0e0e0;
+            position: sticky;
+            top: 60px;
+            z-index: 99;
+        }
+
+        .tabs {
+            display: flex;
+            padding: 0 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab {
+            padding: 14px 16px;
+            text-align: center;
+            cursor: pointer;
+            position: relative;
+            font-weight: 600;
+            color: #b2bec3;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            border: none;
+            background: transparent;
+            white-space: nowrap;
+        }
+
+        .tab.active {
+            color: #2d3436;
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 16px;
+            right: 16px;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 3px 3px 0 0;
+        }
+
+        /* Content Sections */
+        .content-section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+            padding-bottom: 80px;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Banner Carousel */
+        .banner-carousel {
+            position: relative;
+            margin: 16px;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #ddd;
+            aspect-ratio: 16/9;
+        }
+
+        .banner-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .banner-slide.active {
+            opacity: 1;
+        }
+
+        .banner-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .banner-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+        }
+
+        .banner-title {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .banner-subtitle {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .banner-dots {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            display: flex;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .dot.active {
+            background: white;
+            width: 18px;
+            border-radius: 3px;
+        }
+
+        /* Section Headers */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 16px 12px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: #2d3436;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-arrow {
+            color: #b2bec3;
+            font-size: 20px;
+        }
+
+        /* Live Grid */
+        .live-grid {
+            display: flex;
+            gap: 12px;
+            padding: 0 16px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .live-grid::-webkit-scrollbar {
+            display: none;
+        }
+
+        .live-card {
+            min-width: 160px;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .live-card:active {
+            transform: scale(0.98);
+        }
+
+        .live-thumbnail {
+            position: relative;
+            aspect-ratio: 3/4;
+            background: #ddd;
+        }
+
+        .live-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .live-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: #ff4757;
+            color: white;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 4px 8px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .live-viewers {
+            position: absolute;
+            bottom: 8px;
+            left: 8px;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .daily-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            color: white;
+            font-size: 9px;
+            font-weight: 800;
+            padding: 4px 8px;
+            border-radius: 8px;
+        }
+
+        .live-info {
+            padding: 12px;
+        }
+
+        .live-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #2d3436;
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .live-author {
+            font-size: 12px;
+            color: #636e72;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .verified {
+            color: #00b894;
+            font-size: 12px;
+        }
+
+        /* Activity List */
+        .activity-list {
+            background: white;
+            margin: 0 16px;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-item:active {
+            background: #f8f9fa;
+        }
+
+        .activity-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            margin-right: 12px;
+            position: relative;
+        }
+
+        .activity-avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .online-status {
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            width: 12px;
+            height: 12px;
+            background: #00b894;
+            border: 2px solid white;
+            border-radius: 50%;
+        }
+
+        .activity-info {
+            flex: 1;
+        }
+
+        .activity-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: #2d3436;
+            margin-bottom: 2px;
+        }
+
+        .activity-status {
+            font-size: 12px;
+            color: #636e72;
+        }
+
+        .activity-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .action-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: #f0f0f0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .action-btn:hover {
+            background: #e0e0e0;
+        }
+
+        /* World Cards */
+        .world-card {
+            background: white;
+            margin: 0 16px 16px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .world-banner {
+            width: 100%;
+            aspect-ratio: 21/9;
+            object-fit: cover;
+        }
+
+        .world-content {
+            padding: 16px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .world-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            object-fit: cover;
+        }
+
+        .world-info {
+            flex: 1;
+        }
+
+        .world-name {
+            font-size: 16px;
+            font-weight: 800;
+            color: #2d3436;
+            margin-bottom: 4px;
+        }
+
+        .world-meta {
+            font-size: 13px;
+            color: #636e72;
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .play-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 8px 24px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .play-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Featured Grid */
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            padding: 0 16px;
+        }
+
+        /* New Faces */
+        .new-faces-grid {
+            display: flex;
+            gap: 12px;
+            padding: 0 16px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .new-faces-grid::-webkit-scrollbar {
+            display: none;
+        }
+
+        .face-card {
+            min-width: 140px;
+            text-align: center;
+        }
+
+        .face-avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 16px;
+            object-fit: cover;
+            margin-bottom: 8px;
+        }
+
+        .face-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: #2d3436;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #b2bec3;
+        }
+
+        .empty-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        /* Bottom Nav */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0 20px;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            background: transparent;
+        }
+
+        .nav-item.active {
+            color: #667eea;
+        }
+
+        .nav-item svg {
+            width: 24px;
+            height: 24px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .nav-item.active svg {
+            stroke: #667eea;
+        }
+
+        .nav-label {
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .nav-center {
+            position: relative;
+            top: -20px;
+        }
+
+        .nav-center-btn {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: 4px solid white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .nav-center-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Loading */
+        .loading-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+            color: #636e72;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .app-container {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <div class="logo">Estelar</div>
+                <div class="header-stats">
+                    <span class="coin-icon"></span>
+                    <span>0</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn">
+                    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                </button>
+                <button class="icon-btn">
+                    <svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                </button>
+                <button class="icon-btn" style="position: relative;">
+                    <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    <span class="badge">28</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <div class="action-item">
+                <div class="action-icon purple">✓</div>
+                <span class="action-label">Misiones</span>
+            </div>
+            <div class="action-item">
+                <div class="action-icon pink">⚡</div>
+                <span class="action-label">Eventos</span>
+            </div>
+            <div class="action-item">
+                <div class="action-icon yellow">C</div>
+                <span class="action-label">Monedas</span>
+            </div>
+            <div class="action-item">
+                <div class="action-icon">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="Avatar">
+                    <span class="live-indicator">LIVE</span>
+                </div>
+                <span class="action-label">Galfa Jam...</span>
+            </div>
+            <div class="action-item">
+                <div class="action-icon blue">→</div>
+                <span class="action-label">Ver todo</span>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs-container">
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('seguidos', this)">Seguidos</button>
+                <button class="tab" onclick="switchTab('sugerencias', this)">Sugerencias</button>
+                <button class="tab" onclick="switchTab('popular', this)">Popular</button>
+                <button class="tab" onclick="switchTab('streaming', this)">Streaming</button>
+                <button class="tab" onclick="switchTab('mundos', this)">Mundos</button>
+                <button class="tab" onclick="switchTab('novatos', this)">Novatos</button>
+                <button class="tab" onclick="switchTab('novedades', this)">Novedades</button>
+            </div>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loadingState" class="loading-container">
+            <div class="loading-spinner"></div>
+            <p>Cargando contenido...</p>
+        </div>
+
+        <!-- Content Sections -->
+        <div id="mainContent" style="display: none;">
+            
+            <!-- SEGUIDOS -->
+            <div id="seguidos" class="content-section active">
+                <!-- Banner -->
+                <div class="banner-carousel" id="banner1">
+                    <div class="banner-slide active">
+                        <img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=800" alt="Game">
+                        <div class="banner-content">
+                            <div class="banner-title">anti toxic area 🐱</div>
+                            <div class="banner-subtitle">Galfa Janet • 44 espectadores</div>
+                        </div>
+                    </div>
+                    <div class="banner-dots">
+                        <span class="dot active"></span>
+                        <span class="dot"></span>
+                    </div>
+                </div>
+
+                <!-- Emisiones -->
+                <div class="section-header">
+                    <h2 class="section-title">Emisiones</h2>
+                    <span class="section-arrow">›</span>
+                </div>
+                <div class="live-grid" id="emisionesGrid">
+                    <!-- Dynamic content -->
+                </div>
+
+                <!-- Actividades -->
+                <div class="section-header">
+                    <h2 class="section-title">Actividades</h2>
+                    <span class="section-arrow">›</span>
+                </div>
+                <div class="activity-list" id="actividadesList">
+                    <!-- Dynamic content -->
+                </div>
+            </div>
+
+            <!-- SUGERENCIAS -->
+            <div id="sugerencias" class="content-section">
+                <!-- Banner -->
+                <div class="banner-carousel" id="banner2">
+                    <div class="banner-slide active">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800" alt="Event">
+                        <div class="banner-content">
+                            <div class="banner-title">7.5th Anniversary</div>
+                            <div class="banner-subtitle">Evento especial • Recompensas exclusivas</div>
+                        </div>
+                    </div>
+                    <div class="banner-dots">
+                        <span class="dot active"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+                </div>
+
+                <div class="section-header">
+                    <h2 class="section-title">🎉 Popular ahora EN VIVO</h2>
+                    <span class="section-arrow">›</span>
+                </div>
+                <div class="live-grid" id="popularGrid"></div>
+
+                <div class="section-header">
+                    <h2 class="section-title">💬 Solo Charlando</h2>
+                    <span class="section-arrow">›</span>
+                </div>
+                <div class="live-grid" id="charlandoGrid"></div>
+            </div>
+
+            <!-- POPULAR -->
+            <div id="popular" class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">🔥 En tendencia</h2>
+                </div>
+                <div class="featured-grid" id="trendingGrid"></div>
+            </div>
+
+            <!-- STREAMING -->
+            <div id="streaming" class="content-section">
+                <!-- Banner -->
+                <div class="banner-carousel" id="banner3">
+                    <div class="banner-slide active">
+                        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=800" alt="Guide">
+                        <div class="banner-content">
+                            <div class="banner-title">Game Streaming Guide</div>
+                            <div class="banner-subtitle">Aprende a transmitir con OBS</div>
+                        </div>
+                    </div>
+                    <div class="banner-dots">
+                        <span class="dot active"></span>
+                        <span class="dot"></span>
+                    </div>
+                </div>
+
+                <div class="section-header">
+                    <h2 class="section-title">🎮 Directos de videojuegos</h2>
+                    <span class="section-arrow">›</span>
+                </div>
+                <div class="live-grid" id="gamingGrid"></div>
+            </div>
+
+            <!-- MUNDOS -->
+            <div id="mundos" class="content-section">
+                <div class="world-card">
+                    <img src="https://images.unsplash.com/photo-1614294148960-9aa7406328f7?w=800" class="world-banner" alt="World">
+                    <div class="world-content">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=World1" class="world-icon" alt="Icon">
+                        <div class="world-info">
+                            <div class="world-name">Kanagawa Tomoiki Art World 2026</div>
+                            <div class="world-meta">
+                                <span>👁 225</span>
+                                <span>👥 1-4 jugadores</span>
+                            </div>
+                            <button class="play-btn">Jugar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-header">
+                    <h2 class="section-title">🌍 Mundos populares</h2>
+                    <span class="section-arrow">›</span>
+                </div>
+                <div class="live-grid" id="mundosGrid"></div>
+            </div>
+
+            <!-- NOVATOS -->
+            <div id="novatos" class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">✨ Caras nuevas</h2>
+                    <span class="section-arrow">›</span>
+                </div>
+                <div class="new-faces-grid" id="carasNuevasGrid"></div>
+
+                <div class="section-header">
+                    <h2 class="section-title">🌟 Novatos destacados</h2>
+                    <span class="section-arrow">›</span>
+                </div>
+                <div class="featured-grid" id="novatosDestacadosGrid"></div>
+            </div>
+
+            <!-- NOVEDADES -->
+            <div id="novedades" class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">🆕 Lo más reciente</h2>
+                </div>
+                <div class="featured-grid" id="novedadesGrid"></div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active">
+                <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                <span class="nav-label">Inicio</span>
+            </button>
+            <button class="nav-item">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span class="nav-label">Eventos</span>
+            </button>
+            <div class="nav-center">
+                <button class="nav-center-btn">+</button>
+            </div>
+            <button class="nav-item">
+                <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                <span class="nav-label">Tienda</span>
+            </button>
+            <button class="nav-item">
+                <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <span class="nav-label">Perfil</span>
+            </button>
+        </nav>
+    </div>
+
+    <script>
+        // Datos de ejemplo
+        const streamers = [
+            { name: "diamantina", status: "online", avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=1", title: "Jugando ranked" },
+            { name: "flowerstark", status: "offline", avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=2", title: "Off" },
+            { name: "Mizuki", status: "online", avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=3", title: "Charlando" }
+        ];
+
+        const liveStreams = [
+            { title: "no c wea hacer xd", author: "Tanuki_Sama", viewers: 12, image: "https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?w=400", daily: false },
+            { title: "Holiiiiiiiiii!!!!", author: "MimiBunni", viewers: 13, image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400", daily: true },
+            { title: "まったりこっちょ38Bの夜", author: "38B(みやび)", viewers: 2, image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400", daily: true },
+            { title: "練習✨ 眠くなるまで", author: "seri", viewers: 7, image: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=400", daily: true },
+            { title: "Gacha giveaway!", author: "Yvn", viewers: 40, image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400", daily: true },
+            { title: "ビターバンごっこ", author: "ミニわん", viewers: 11, image: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=400", daily: true }
+        ];
+
+        const newFaces = [
+            { name: "Af Streaming Mute", avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=4" },
+            { name: "Lynx", avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=5" },
+            { name: "DarkSoul", avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=6" }
+        ];
+
+        // Funciones de renderizado
+        function createLiveCard(stream) {
+            return `
+                <div class="live-card">
+                    <div class="live-thumbnail">
+                        <img src="${stream.image}" alt="${stream.title}">
+                        <div class="live-badge">● LIVE</div>
+                        <div class="live-viewers">👁 ${stream.viewers}</div>
+                        ${stream.daily ? '<div class="daily-badge">★ DAILY</div>' : ''}
+                    </div>
+                    <div class="live-info">
+                        <div class="live-title">${stream.title}</div>
+                        <div class="live-author">
+                            <span class="verified">✓</span>
+                            ${stream.author}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function createActivityItem(streamer) {
+            return `
+                <div class="activity-item">
+                    <div class="activity-avatar">
+                        <img src="${streamer.avatar}" alt="${streamer.name}">
+                        ${streamer.status === 'online' ? '<div class="online-status"></div>' : ''}
+                    </div>
+                    <div class="activity-info">
+                        <div class="activity-name">${streamer.name}</div>
+                        <div class="activity-status">${streamer.status === 'online' ? 'En línea' : 'Desconectado'}</div>
+                    </div>
+                    <div class="activity-actions">
+                        <button class="action-btn">💬</button>
+                        <button class="action-btn">👏</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function createFaceCard(face) {
+            return `
+                <div class="face-card">
+                    <img src="${face.avatar}" class="face-avatar" alt="${face.name}">
+                    <div class="face-name">${face.name}</div>
+                </div>
+            `;
+        }
+
+        // Inicializar contenido
+        function initContent() {
+            // Emisiones
+            document.getElementById('emisionesGrid').innerHTML = liveStreams.slice(0, 3).map(createLiveCard).join('');
+            
+            // Actividades
+            document.getElementById('actividadesList').innerHTML = streamers.map(createActivityItem).join('');
+            
+            // Sugerencias
+            document.getElementById('popularGrid').innerHTML = liveStreams.slice(0, 4).map(createLiveCard).join('');
+            document.getElementById('charlandoGrid').innerHTML = liveStreams.slice(2, 6).map(createLiveCard).join('');
+            
+            // Popular
+            document.getElementById('trendingGrid').innerHTML = liveStreams.map(s => createLiveCard(s)).join('');
+            
+            // Streaming
+            document.getElementById('gamingGrid').innerHTML = liveStreams.slice(0, 4).map(createLiveCard).join('');
+            
+            // Mundos
+            document.getElementById('mundosGrid').innerHTML = liveStreams.slice(0, 3).map(createLiveCard).join('');
+            
+            // Novatos
+            document.getElementById('carasNuevasGrid').innerHTML = newFaces.map(createFaceCard).join('');
+            document.getElementById('novatosDestacadosGrid').innerHTML = liveStreams.slice(0, 4).map(createLiveCard).join('');
+            
+            // Novedades
+            document.getElementById('novedadesGrid').innerHTML = liveStreams.map(createLiveCard).join('');
+        }
+
+        // Cambiar tabs
+        function switchTab(tabName, element) {
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            element.classList.add('active');
+            
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(tabName).classList.add('active');
+        }
+
+        // Carrusel automático
+        function initCarousels() {
+            document.querySelectorAll('.banner-carousel').forEach(carousel => {
+                const slides = carousel.querySelectorAll('.banner-slide');
+                const dots = carousel.querySelectorAll('.dot');
+                let current = 0;
+                
+                setInterval(() => {
+                    slides[current].classList.remove('active');
+                    dots[current].classList.remove('active');
+                    current = (current + 1) % slides.length;
+                    slides[current].classList.add('active');
+                    dots[current].classList.add('active');
+                }, 5000);
+            });
+        }
+
+        // Cargar
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                document.getElementById('loadingState').style.display = 'none';
+                document.getElementById('mainContent').style.display = 'block';
+                initContent();
+                initCarousels();
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
